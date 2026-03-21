@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PathFinding - Hoàn Kiếm Navigator</title>
+    <meta name="description" content="Find the optimal path in Hoàn Kiếm District using advanced pathfinding algorithms." />
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Leaflet -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <!-- App styles -->
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <!-- Header -->
+      <header class="header">
+        <div class="header-content">
+          <div>
+            <h1><i data-lucide="map" class="header-icon"></i> Hoàn Kiếm Navigator</h1>
+            <p>Find the optimal path in Hoàn Kiếm District — click to select points or enter coordinates manually.</p>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main -->
+      <main class="main-content">
+        <!-- Sidebar Control Panel -->
+        <aside class="control-panel">
+          <div class="panel-section">
+            <h3>
+              <i data-lucide="map-pin" class="section-icon"></i>
+              Select Points
+            </h3>
+            <p class="instruction">
+              Click "Select on Map" then click on the map to choose Start / End,
+              or enter coordinates (X, Y) then click "Find Optimal Path".
+            </p>
+
+            <!-- Start Point -->
+            <div class="input-group">
+              <label for="startX">Start Point (X, Y)</label>
+              <div class="coordinate-inputs">
+                <input type="number" id="startX" placeholder="X" min="0" max="8500" />
+                <input type="number" id="startY" placeholder="Y" min="0" max="7801" />
+              </div>
+              <button id="selectStartBtn" class="btn btn-outline">
+                <i data-lucide="crosshair" style="width:16px;height:16px"></i>
+                Select START on Map
+              </button>
+            </div>
+
+            <!-- End Point -->
+            <div class="input-group">
+              <label for="endX">End Point (X, Y)</label>
+              <div class="coordinate-inputs">
+                <input type="number" id="endX" placeholder="X" min="0" max="8500" />
+                <input type="number" id="endY" placeholder="Y" min="0" max="7801" />
+              </div>
+              <button id="selectEndBtn" class="btn btn-outline">
+                <i data-lucide="crosshair" style="width:16px;height:16px"></i>
+                Select END on Map
+              </button>
+            </div>
+
+            <!-- Vehicle Toggle -->
+            <div class="vehicle-row">
+              <button id="btnFoot" class="btn vehicle-btn active">
+                <i data-lucide="footprints" style="width:18px;height:18px"></i>
+                Foot
+              </button>
+              <button id="btnCar" class="btn vehicle-btn">
+                <i data-lucide="car" style="width:18px;height:18px"></i>
+                Car
+              </button>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-row">
+              <button id="findPathBtn" class="btn btn-primary" style="flex:3">
+                <i data-lucide="route" style="width:18px;height:18px"></i>
+                Find Optimal Path
+              </button>
+              <button id="clearBtn" class="btn btn-secondary" style="flex:1">
+                <i data-lucide="eraser" style="width:16px;height:16px"></i>
+                Clear
+              </button>
+            </div>
+          </div>
+
+          <!-- Path Info -->
+          <div class="panel-section">
+            <h3>
+              <i data-lucide="bar-chart-3" class="section-icon"></i>
+              Path Information
+            </h3>
+            <div id="pathInfo" class="path-info">
+              <p class="no-data">No path calculated yet</p>
+            </div>
+          </div>
+
+          <!-- Admin Link -->
+          <div class="panel-section admin-link">
+            <a href="admin.html" class="btn btn-link">
+              <i data-lucide="shield" style="width:15px;height:15px"></i>
+              Admin Dashboard
+            </a>
+          </div>
+        </aside>
+
+        <!-- Map -->
+        <div class="map-wrapper">
+          <div id="map"></div>
+          <div id="statusBar" class="status-bar">
+            <i data-lucide="info" style="width:16px;height:16px;flex-shrink:0"></i>
+            <span id="statusMessage">Ready. Click on the map or enter coordinates to begin.</span>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay" style="display: none">
+      <div class="spinner"></div>
+      <p>Finding optimal path…</p>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/map.js"></script>
+    <script src="js/pathfinding.js"></script>
+    <script src="js/history.js"></script>
+    <script>lucide.createIcons();</script>
+  </body>
+</html>
